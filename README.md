@@ -16,4 +16,4 @@ The lessons and website work without an AI key. To enable the tutor, copy `.env.
 - `GET /api/lessons` — returns the lesson catalogue as JSON.
 - `POST /api/ask` — sends a beginner’s question to the configured Groq model. Send JSON such as `{ "question": "What is machine learning?" }`.
 
-The AI key stays on the server and is never sent to the browser. The current version does not have accounts or save learner progress yet.
+The AI key stays on the server and is never sent to the browser. Learners can sign in with Supabase and save quiz scores, completed lessons, and the Spam Filter task result to their account.
