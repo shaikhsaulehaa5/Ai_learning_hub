@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Understand artificial intelligence, one clear step at a time, with beginner-friendly lessons, examples, activities, and an AI tutor.">
+    <title>AI Learning Hub | Understand AI, one clear step at a time</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">AI<span>Hub.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#applications">Everyday AI</a></li>
+                <li><a href="#tutor">Ask a tutor</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+            </ul>
+            <a class="nav-account-btn" id="accountNavLink" href="#account">Sign in / Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero home-hero" id="home">
+            <div class="home-hero-copy">
+                <p class="tagline">A FRIENDLY PLACE TO START</p>
+
+                <h1>Understand AI, <span>one clear step at a time.</span></h1>
+
+                <p class="hero-text">
+                    Clear lessons, familiar examples, and hands-on practice to help artificial intelligence make sense.
+                </p>
+
+                <a href="#topics" class="btn">Start with the basics &rarr;</a>
+                <p class="hero-note">No background in technology needed.</p>
+            </div>
+
+            <div class="hero-showcase" aria-label="A visual guide to learning artificial intelligence">
+                <div class="hero-orbit hero-orbit-one"></div>
+                <div class="hero-orbit hero-orbit-two"></div>
+                <div class="hero-core"><span>✦</span><strong>AI</strong></div>
+                <div class="hero-float hero-float-top"><span class="hero-float-icon">✧</span><span><strong>Start curious</strong><small>Questions welcome</small></span></div>
+                <div class="hero-float hero-float-bottom"><span class="hero-float-icon">↗</span><span><strong>Learn by trying</strong><small>Build real understanding</small></span></div>
+                <p class="hero-showcase-caption">DATA <span>→</span> PATTERNS <span>→</span> PREDICTIONS</p>
+            </div>
+        </section>
+
+        <section class="my-learning-section" id="my-learning" hidden>
+            <p class="section-label">YOUR LEARNING JOURNEY</p>
+            <h2>My Learning</h2>
+            <div id="progressPanel" class="progress-panel" hidden>
+                <p id="quizProgress">Loading your quiz score…</p>
+                <p id="lessonProgress">Loading completed lessons…</p>
+                <p id="taskProgress">Loading completed tasks…</p>
+            </div>
+        </section>
+
+        <section class="account-section" id="account">
+            <h2>Save your learning progress</h2>
+            <p>Create an account or sign in to keep track of what you’ve learned.</p>
+
+            <form id="accountForm">
+                <label for="accountEmail">Email</label>
+                <input id="accountEmail" type="email" autocomplete="email" required>
+
+                <label for="accountPassword">Password</label>
+                <input id="accountPassword" type="password"
+                       autocomplete="new-password" minlength="8" required>
+
+                <div>
+                    <button type="button" id="signUpButton">Create account</button>
+                    <button type="button" id="signInButton">Sign in</button>
+                </div>
+
+                <p id="accountStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div id="signedInPanel" class="signed-in-panel" hidden>
+                <div class="signed-in-icon" aria-hidden="true">✓</div>
+                <h3>Welcome back!</h3>
+                <p id="signedInMessage">You’re signed in and ready to learn.</p>
+            </div>
+
+        </section>
+
+        <section class="topics" id="topics">
+            <p class="section-label">EXPLORE AND LEARN</p>
+            <h2>Discover AI Topics</h2>
+            <p class="section-text">
+                Start with the foundations, then explore how AI learns and creates.
+            </p>
+
+            <div class="topic-container" id="lesson-list">
+
+                <article class="topic-card">
+                    <div class="topic-icon">🤖</div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Learn how machines perform tasks that require human-like intelligence.</p>
+                    <a href="ai.html">Explore &rarr;</a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">🧠</div>
+                    <h3>Machine Learning</h3>
+                    <p>Discover how computers learn patterns from data and make predictions.</p>
+                    <a href="ml.html">Explore &rarr;</a>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">✨</div>
+                    <h3>Generative AI</h3>
+                    <p>Understand how AI can generate text, images, and other new content.</p>
+                    <a href="genai.html">Explore &rarr;</a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="applications" id="applications">
+            <p class="section-label">AI AROUND US</p>
+            <h2>Where Is AI Used?</h2>
+
+            <div class="application-list">
+                <p>🏥 Healthcare</p>
+                <p>📚 Education</p>
+                <p>🚗 Transportation</p>
+                <p>🦾 Robotics</p>
+            </div>
+        </section>
+
+        <section class="tutor-section" id="tutor">
+            <div class="tutor-intro">
+                <span class="tutor-badge"><span aria-hidden="true">✦</span> YOUR AI STUDY BUDDY</span>
+                <h2>Big AI questions?<br><span>Let’s make them simple.</span></h2>
+                <p>Ask about a lesson, a new term, or an AI example from everyday life. Get a clear explanation in beginner-friendly language.</p>
+                <p class="tutor-ideas-title">Need an idea? Try one of these:</p>
+                <div class="tutor-prompts" aria-label="Example questions">
+                    <span>What is machine learning?</span>
+                    <span>How does AI recognize a face?</span>
+                    <span>Explain AI with a music example</span>
+                </div>
+            </div>
+            <form id="tutorForm" class="tutor-card">
+                <div class="tutor-card-top"><span class="tutor-avatar" aria-hidden="true">✦</span><div><p class="tutor-card-title">AI Tutor</p><p class="tutor-card-subtitle">Here to help you understand</p></div><span class="tutor-online"><span></span> READY</span></div>
+                <label for="tutorQuestion">What would you like to learn today?</label>
+                <textarea id="tutorQuestion" name="question" rows="4" maxlength="1000" placeholder="For example: Explain machine learning using a music playlist..." required></textarea>
+                <p class="tutor-privacy-note">Keep personal or private information out of your question.</p>
+                <div class="tutor-actions"><span id="tutorStatus" role="status" aria-live="polite">Your tutor is ready when you are.</span><button class="btn" type="submit" id="tutorSubmit"><span>Ask the tutor</span><span aria-hidden="true">→</span></button></div>
+                <div id="tutorAnswer" class="tutor-answer" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="about" id="about">
+            <h2>Learn it. Try it. Make it yours.</h2>
+            <p>
+                AI Learning Hub helps beginners understand artificial intelligence through clear explanations and practical learning.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Learning Hub | Understand AI, one clear step at a time.</p>
+        <button type="button" id="signOutButton" class="footer-signout" hidden>Sign out</button>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning | AI Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-lesson-id="ml">
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">AI<span>Hub.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai.html">AI Basics</a></li>
+                <li><a href="ml.html">Machine Learning</a></li>
+                <li><a href="genai.html">Generative AI</a></li>
+            </ul>
+            <a class="nav-account-btn" id="accountNavLink" href="index.html#account">Sign in / Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="tagline">LEARN FROM DATA</p>
+
+            <h1>Discover <span>Machine Learning</span></h1>
+
+            <p class="hero-text">
+                Explore how computers learn patterns from data
+                and use them to make predictions.
+            </p>
+
+            <a href="#definition" class="btn">Start Learning &darr;</a>
+        </section>
+
+        <section class="topics" id="definition">
+            <p class="section-label">THE FUNDAMENTALS</p>
+
+            <h2>What Is Machine Learning?</h2>
+
+            <p class="section-text">
+                Machine Learning (ML) is a branch of AI that enables
+                computers to learn patterns from data and improve
+                their performance on tasks without being explicitly
+                programmed with every rule.
+            </p>
+
+            <div class="topic-container">
+
+                <article class="topic-card">
+                    <div class="topic-icon">📊</div>
+                    <h3>Supervised Learning</h3>
+                    <p>Models learn from labelled examples.
+                    Example: predicting house prices from past data.</p>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">🔍</div>
+                    <h3>Unsupervised Learning</h3>
+                    <p>Models discover patterns in unlabelled data.
+                    Example: grouping customers by similar behaviour.</p>
+                </article>
+
+                <article class="topic-card">
+                    <div class="topic-icon">🎮</div>
+                    <h3>Reinforcement Learning</h3>
+                    <p>An agent learns through actions and feedback.
+                    Example: an agent learning to play a game.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="topics">
+            <p class="section-label">FROM EXAMPLES TO PREDICTIONS</p>
+            <h2>A Simple Machine Learning Workflow</h2>
+            <p class="section-text">A model is a program whose behavior is shaped by data. A team trains it, checks how well it works, then uses it to make predictions on new examples.</p>
+            <div class="topic-container">
+                <article class="topic-card"><h3>1. Gather data</h3><p>Collect examples that relate to the task, such as past house sales with their sizes and prices.</p></article>
+                <article class="topic-card"><h3>2. Train a model</h3><p>The learning algorithm adjusts the model so its predictions fit patterns in the training examples.</p></article>
+                <article class="topic-card"><h3>3. Evaluate</h3><p>Check predictions on examples the model did not train on. This helps reveal whether it learned a useful pattern.</p></article>
+            </div>
+        </section>
+
+        <section class="applications">
+            <p class="section-label">IMPORTANT TERMS</p>
+            <h2>What Do “Features” and “Labels” Mean?</h2>
+            <div class="topic-container">
+                <article class="topic-card"><h3>Features</h3><p>The information a model uses to make a prediction. For a house, features might include its size, location, and number of bedrooms.</p></article>
+                <article class="topic-card"><h3>Label</h3><p>The answer a supervised model is taught to predict. In a house-price example, the label is the past sale price.</p></article>
+                <article class="topic-card"><h3>Prediction</h3><p>The model’s estimated answer for a new example. It is based on learned patterns, so it can be wrong.</p></article>
+            </div>
+        </section>
+
+        <section class="topics">
+            <p class="section-label">A NAMED, REAL-WORLD AI SYSTEM</p>
+            <h2>Waymo Driver</h2>
+            <p class="section-text">Waymo Driver is the autonomous driving technology used in Waymo vehicles. It combines sensor data with AI to identify road users and objects, predict what they may do next, and plan a driving action. It shows how machine learning can be one part of a larger system that also includes sensors, maps, rules, and safety checks.</p>
+            <p class="section-text"><a href="https://waymo.com/waymo-driver/" target="_blank" rel="noopener noreferrer">Read Waymo’s explanation of the Waymo Driver ↗</a></p>
+        </section>
+
+        <section class="topics">
+            <p class="section-label">A LIMIT TO REMEMBER</p>
+            <h2>Good Data Matters</h2>
+            <p class="section-text">If training data is incomplete, outdated, or unfairly skewed, a model can make unreliable predictions. Teams should test performance on different groups and keep people involved in important decisions.</p>
+        </section>
+
+        <section class="topics">
+            <p class="section-label">THINK IT THROUGH</p>
+            <h2>Quick Activity: Recommend a Film</h2>
+            <p class="section-text">Imagine a film app recommends movies using what someone watched before. Name two useful features it could learn from. What might it miss if the person shares an account with family?</p>
+        </section>
+
+        <section class="topics">
+            <p class="section-label">HANDS-ON MACHINE LEARNING</p>
+            <h2>Train a Spam Filter</h2>
+            <p class="section-text">Label example messages, train a tiny text classifier, then adjust its decision threshold and see the mistakes it makes.</p>
+            <a href="spam-filter-lab.html" class="btn">Open the interactive lab &rarr;</a>
+        </section>
+
+        <section class="applications">
+            <p class="section-label">ML IN EVERYDAY LIFE</p>
+            <h2>Real-World Applications</h2>
+
+            <div class="application-list">
+                <p>📧 Email spam detection</p>
+                <p>🎬 Movie recommendations</p>
+                <p>🏦 Fraud detection</p>
+                <p>🌦️ Weather forecasting</p>
+            </div>
+        </section>
+
+        <section class="topics">
+            <h2>Ready for the Next Step?</h2>
+
+            <p class="section-text">
+                Discover how AI models can create new content.
+            </p>
+
+            <a href="genai.html" class="btn">
+                Explore Generative AI &rarr;
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Learning Hub | Built with HTML & CSS</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+    <script src="lesson-progress.js" defer></script>
+
+</body>
+</html>

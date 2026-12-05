@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Train a small sample spam filter and explore how machine learning decisions can make mistakes.">
+    <title>Spam Filter Lab | AI Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab-shell { max-width: 1050px; margin: 0 auto; padding: 48px 8%; }
+        .lab-intro { color: #aebbd0; max-width: 760px; margin: 0 auto 30px; text-align: center; }
+        .lab-callout { margin: 24px 0; padding: 18px 20px; border: 1px solid #38547a; border-radius: 12px; background: #111d32; color: #cfdbed; }
+        .lab-callout strong { color: #fff; }
+        .lab-progress { color: #9db6d8; text-align: center; margin: 12px 0 22px; font-size: 14px; }
+        .lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .lab-example { padding: 20px; background: #111b30; border: 1px solid #263653; border-radius: 13px; }
+        .lab-example p { min-height: 52px; color: #e4ecf8; margin: 0 0 17px; }
+        .lab-example small { display: block; color: #8fa4c2; margin-bottom: 10px; }
+        .lab-choices { display: flex; flex-wrap: wrap; gap: 9px; }
+        .lab-choices button, .lab-button { border: 1px solid #456187; border-radius: 8px; padding: 10px 14px; color: #e8f0ff; background: #182943; font: inherit; cursor: pointer; }
+        .lab-choices button:hover, .lab-button:hover { border-color: #83b7ff; background: #20385c; }
+        .lab-choices button[aria-pressed="true"] { border-color: #80b5ff; background: #28528a; box-shadow: 0 0 0 2px #5b9dff33; }
+        .lab-button.primary { border-color: #4c8ff3; background: #367cf5; font-weight: 700; }
+        .lab-button:disabled { opacity: .45; cursor: not-allowed; }
+        .lab-controls { margin: 22px 0; padding: 22px; background: #111b30; border: 1px solid #263653; border-radius: 13px; }
+        .lab-controls label { display: flex; justify-content: space-between; gap: 16px; color: #edf4ff; font-weight: 700; }
+        .lab-controls input[type="range"] { width: 100%; margin: 18px 0 8px; accent-color: #5b9dff; }
+        .lab-range-hint { display: flex; justify-content: space-between; color: #91a3bf; font-size: 12px; }
+        .lab-prediction { margin-top: 12px; padding-top: 12px; border-top: 1px solid #293b56; color: #b8c8de; font-size: 13px; }
+        .lab-summary { display: none; margin: 20px 0; padding: 20px; border: 1px solid #41628d; border-radius: 13px; background: #122541; color: #e4ecf8; }
+        .lab-summary.visible { display: block; }
+        .lab-summary strong { color: #fff; }
+        .lab-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .lab-metrics span { padding: 7px 10px; border: 1px solid #38547a; border-radius: 999px; color: #c6d7ee; font-size: 13px; }
+        .lab-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+        .lab-hidden { display: none; }
+        .lab-nav { text-align: center; margin: 20px 0 40px; }
+        @media (max-width: 700px) { .lab-grid { grid-template-columns: 1fr; } .lab-shell { padding: 38px 6%; } .lab-example p { min-height: auto; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">AI<span>Hub.</span></h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai.html">AI Basics</a></li>
+                <li><a href="ml.html">Machine Learning</a></li>
+                <li><a href="genai.html">Generative AI</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+            </ul>
+            <a class="nav-account-btn" id="accountNavLink" href="index.html#account">Sign in / Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="tagline">INTERACTIVE MACHINE LEARNING LAB</p>
+            <h1>Train a <span>Spam Filter</span></h1>
+            <p class="hero-text">Teach a tiny text classifier with examples, then see how its decisions change when you adjust its threshold.</p>
+        </section>
+
+        <section class="lab-shell">
+            <p class="lab-intro">A real spam filter uses far more data and more advanced methods. This small simulation helps you explore the basic idea: examples shape predictions, and every decision threshold has trade-offs.</p>
+            <div class="lab-callout"><strong>Your challenge:</strong> Label each training message as spam or legitimate. Then train the filter and evaluate it on messages it has not seen before.</div>
+
+            <section aria-labelledby="trainingTitle">
+                <p class="section-label">ROUND 1 · TRAINING EXAMPLES</p>
+                <h2 id="trainingTitle">Teach the filter</h2>
+                <p class="lab-intro">Choose the label you think fits each message. Your choices become the filter’s training data.</p>
+                <p class="lab-progress" id="trainingProgress" aria-live="polite">0 of 8 messages labeled</p>
+                <div class="lab-grid" id="trainingExamples"></div>
+                <div class="lab-actions"><button class="lab-button primary" id="trainButton" type="button" disabled>Train my filter</button></div>
+            </section>
+
+            <section id="testRound" class="lab-hidden" aria-labelledby="testTitle">
+                <p class="section-label">ROUND 2 · NEW MESSAGES</p>
+                <h2 id="testTitle">Test and tune it</h2>
+                <p class="lab-intro">The filter scores words based on your labeled examples. Set how confident it must be before it calls a message spam.</p>
+                <div class="lab-controls">
+                    <label for="threshold"><span>Spam decision threshold</span><span><output id="thresholdValue">50</output>%</span></label>
+                    <input type="range" id="threshold" min="20" max="80" value="50">
+                    <div class="lab-range-hint"><span>More messages flagged</span><span>Fewer messages flagged</span></div>
+                </div>
+                <p class="lab-progress" id="testProgress">Adjust the threshold, then evaluate the filter.</p>
+                <div class="lab-grid" id="testExamples"></div>
+                <div class="lab-actions">
+                    <button class="lab-button primary" id="evaluateButton" type="button">Evaluate filter</button>
+                    <button class="lab-button" id="resetButton" type="button">Start over</button>
+                </div>
+                <div class="lab-summary" id="labSummary" aria-live="polite"></div>
+                <p class="lab-progress" id="taskSaveStatus" role="status" aria-live="polite"></p>
+            </section>
+
+            <p class="lab-nav"><a href="ml.html">&larr; Back to Machine Learning</a></p>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026 AI Learning Hub | Understand AI, one clear step at a time.</p></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+    <script>
+        const trainingData = [
+            "You won a free gift card. Claim it now!",
+            "Urgent: claim your prize by clicking the link.",
+            "Earn cash fast from home. Sign up today.",
+            "Limited offer! Get a discount now.",
+            "Can we meet for the project review tomorrow?",
+            "Your library book is ready for pickup.",
+            "The team lunch is scheduled for Friday.",
+            "Please send me the class notes when you can."
+        ];
+        const testData = [
+            { text: "Congratulations, claim your free reward now.", spam: true },
+            { text: "Earn a cash bonus. Click to claim today.", spam: true },
+            { text: "Your project review notes are attached.", spam: false },
+            { text: "The library pickup desk closes at six.", spam: false }
+        ];
+        const stopWords = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "can", "for", "from", "i", "in", "is", "it", "me", "my", "now", "of", "on", "or", "the", "to", "we", "when", "you", "your"]);
+        let labels = Array(trainingData.length).fill(null);
+        let classifier = null;
+        let evaluated = false;
+
+        function words(text) {
+            return text.toLowerCase().match(/[a-z]+/g)?.filter(word => word.length > 1 && !stopWords.has(word)) || [];
+        }
+
+        function renderTraining() {
+            const container = document.querySelector("#trainingExamples");
+            container.replaceChildren();
+            trainingData.forEach((text, index) => {
+                const card = document.createElement("article");
+                card.className = "lab-example";
+                const number = document.createElement("small");
+                number.textContent = `Training message ${index + 1}`;
+                const message = document.createElement("p");
+                message.textContent = text;
+                const choices = document.createElement("div");
+                choices.className = "lab-choices";
+                [["spam", "Spam"], ["legitimate", "Legitimate"]].forEach(([value, title]) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = title;
+                    button.setAttribute("aria-pressed", String(labels[index] === value));
+                    button.addEventListener("click", () => {
+                        labels[index] = value;
+                        renderTraining();
+                    });
+                    choices.append(button);
+                });
+                card.append(number, message, choices);
+                container.append(card);
+            });
+            const count = labels.filter(Boolean).length;
+            document.querySelector("#trainingProgress").textContent = `${count} of ${trainingData.length} messages labeled`;
+            document.querySelector("#trainButton").disabled = count !== trainingData.length;
+        }
+
+        function trainModel() {
+            const spamCounts = new Map();
+            const legitCounts = new Map();
+            let spamTotal = 0;
+            let legitTotal = 0;
+            const vocabulary = new Set();
+
+            trainingData.forEach((text, index) => {
+                const isSpam = labels[index] === "spam";
+                for (const word of words(text)) {
+                    vocabulary.add(word);
+                    const counts = isSpam ? spamCounts : legitCounts;
+                    counts.set(word, (counts.get(word) || 0) + 1);
+                    if (isSpam) spamTotal++;
+                    else legitTotal++;
+                }
+            });
+            classifier = { spamCounts, legitCounts, spamTotal, legitTotal, vocabulary, spamExamples: labels.filter(label => label === "spam").length };
+        }
+
+        function spamProbability(text) {
+            let logOdds = Math.log((classifier.spamExamples + 1) / (trainingData.length - classifier.spamExamples + 1));
+            const vocabSize = Math.max(classifier.vocabulary.size, 1);
+            for (const word of words(text)) {
+                const spamRate = ((classifier.spamCounts.get(word) || 0) + 1) / (classifier.spamTotal + vocabSize);
+                const legitRate = ((classifier.legitCounts.get(word) || 0) + 1) / (classifier.legitTotal + vocabSize);
+                logOdds += Math.log(spamRate / legitRate);
+            }
+            return 1 / (1 + Math.exp(-logOdds));
+        }
+
+        async function loadSavedTaskProgress() {
+            const supabaseClient = window.hubSupabaseClient;
+            if (!supabaseClient) return;
+
+            try {
+                const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+                if (sessionError || !sessionData.session?.user) return;
+
+                const { data, error } = await supabaseClient
+                    .from("learning_progress")
+                    .select("completed, score, total_questions")
+                    .eq("user_id", sessionData.session.user.id)
+                    .eq("activity_key", "task-spam-filter")
+                    .maybeSingle();
+
+                if (!error && data?.completed) {
+                    document.querySelector("#taskSaveStatus").textContent =
+                        "You’ve completed this task before. Latest result: " + data.score +
+                        " of " + data.total_questions + " predictions correct.";
+                }
+            } catch (error) {
+                console.warn("Could not load saved task progress:", error);
+            }
+        }
+
+        function renderTest() {
+            const threshold = Number(document.querySelector("#threshold").value);
+            document.querySelector("#thresholdValue").textContent = threshold;
+            const container = document.querySelector("#testExamples");
+            container.replaceChildren();
+            testData.forEach((item, index) => {
+                const probability = spamProbability(item.text);
+                const predictedSpam = probability * 100 >= threshold;
+                const card = document.createElement("article");
+                card.className = "lab-example";
+                const number = document.createElement("small");
+                number.textContent = `New message ${index + 1}`;
+                const message = document.createElement("p");
+                message.textContent = item.text;
+                const prediction = document.createElement("div");
+                prediction.className = "lab-prediction";
+                prediction.textContent = `Filter prediction: ${predictedSpam ? "Spam" : "Legitimate"} · Spam score: ${Math.round(probability * 100)}%`;
+                if (evaluated) {
+                    const truth = document.createElement("div");
+                    truth.className = "lab-prediction";
+                    truth.textContent = `Answer key: ${item.spam ? "Spam" : "Legitimate"} · ${predictedSpam === item.spam ? "Correct prediction" : item.spam ? "Missed spam (false negative)" : "Legitimate message flagged (false positive)"}`;
+                    card.append(number, message, prediction, truth);
+                } else {
+                    card.append(number, message, prediction);
+                }
+                container.append(card);
+            });
+        }
+
+        document.querySelector("#trainButton").addEventListener("click", () => {
+            trainModel();
+            document.querySelector("#testRound").classList.remove("lab-hidden");
+            document.querySelector("#testRound").scrollIntoView({ behavior: "smooth", block: "start" });
+            renderTest();
+        });
+
+        document.querySelector("#threshold").addEventListener("input", () => {
+            evaluated = false;
+            document.querySelector("#labSummary").classList.remove("visible");
+            renderTest();
+        });
+
+        document.querySelector("#evaluateButton").addEventListener("click", async () => {
+            evaluated = true;
+            const threshold = Number(document.querySelector("#threshold").value);
+            let correct = 0;
+            let falsePositives = 0;
+            let falseNegatives = 0;
+            testData.forEach(item => {
+                const predictedSpam = spamProbability(item.text) * 100 >= threshold;
+                if (predictedSpam === item.spam) correct++;
+                if (predictedSpam && !item.spam) falsePositives++;
+                if (!predictedSpam && item.spam) falseNegatives++;
+            });
+            const summary = document.querySelector("#labSummary");
+            summary.replaceChildren();
+            const heading = document.createElement("strong");
+            heading.textContent = `Evaluation: ${correct} of ${testData.length} predictions correct`;
+            const explanation = document.createElement("p");
+            explanation.textContent = "A false positive is a legitimate message flagged as spam. A false negative is spam that slips through. Raising the threshold usually reduces false alarms but can let more spam pass.";
+            const metrics = document.createElement("div");
+            metrics.className = "lab-metrics";
+            [`False positives: ${falsePositives}`, `False negatives: ${falseNegatives}`, `Threshold: ${threshold}%`].forEach(text => {
+                const pill = document.createElement("span");
+                pill.textContent = text;
+                metrics.append(pill);
+            });
+            summary.append(heading, explanation, metrics);
+            summary.classList.add("visible");
+            renderTest();
+
+            const taskSaveStatus = document.querySelector("#taskSaveStatus");
+            const supabaseClient = window.hubSupabaseClient;
+            if (!supabaseClient) {
+                taskSaveStatus.textContent = "The task is complete, but the learning account connection is unavailable.";
+                return;
+            }
+
+            taskSaveStatus.textContent = "Saving your task result…";
+            try {
+                const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+                if (sessionError) throw sessionError;
+                if (!sessionData.session?.user) {
+                    taskSaveStatus.textContent = "Task complete. Sign in on the home page, then evaluate again to save it.";
+                    return;
+                }
+
+                const { error } = await supabaseClient
+                    .from("learning_progress")
+                    .upsert({
+                        user_id: sessionData.session.user.id,
+                        activity_key: "task-spam-filter",
+                        completed: true,
+                        score: correct,
+                        total_questions: testData.length,
+                        updated_at: new Date().toISOString()
+                    }, {
+                        onConflict: "user_id,activity_key"
+                    });
+
+                if (error) throw error;
+                taskSaveStatus.textContent = "Spam Filter task completed and saved to your account!";
+            } catch (error) {
+                taskSaveStatus.textContent = "Task complete, but progress could not be saved: " + error.message;
+            }
+        });
+
+        document.querySelector("#resetButton").addEventListener("click", () => {
+            labels = Array(trainingData.length).fill(null);
+            classifier = null;
+            evaluated = false;
+            document.querySelector("#testRound").classList.add("lab-hidden");
+            document.querySelector("#threshold").value = 50;
+            document.querySelector("#thresholdValue").textContent = "50";
+            document.querySelector("#labSummary").classList.remove("visible");
+            renderTraining();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        renderTraining();
+        window.addEventListener("load", loadSavedTaskProgress);
+    </script>
+</body>
+</html>

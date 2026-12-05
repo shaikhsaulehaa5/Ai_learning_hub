@@ -1,0 +1,12 @@
+{
+  "name": "ai-learning-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beginner-friendly AI learning website with an AI tutor API",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

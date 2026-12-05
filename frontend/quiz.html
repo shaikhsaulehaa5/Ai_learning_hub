@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz | AI Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">AI<span>Hub.</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai.html">AI Basics</a></li>
+                <li><a href="ml.html">Machine Learning</a></li>
+                <li><a href="genai.html">Generative AI</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+            </ul>
+            <a class="nav-account-btn" id="accountNavLink" href="index.html#account">Sign in / Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="tagline">TEST YOUR KNOWLEDGE</p>
+            <h1>AI Knowledge <span>Quiz</span></h1>
+            <p class="hero-text">
+                Try these 8 questions about AI, Machine Learning, and Generative AI. Submit to see your score and explanations.
+            </p>
+        </section>
+
+            
+<section class="quiz-section">
+    <form id="quizForm">
+
+        <h2>Question 1</h2>
+        <p>Which field enables computers to learn patterns from data?</p>
+
+        <div class="quiz-options">
+            <label>
+                <input type="radio" name="q1" value="a">
+                Web Design
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                Machine Learning
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                Word Processing
+            </label>
+        </div>
+
+        <div id="feedback1" class="feedback"></div>
+
+        <h2>Question 2</h2>
+        <p>Which technology can generate new images from text prompts?</p>
+
+        <div class="quiz-options">
+            <label>
+                <input type="radio" name="q2" value="a">
+                A calculator
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                A text editor
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                Generative AI
+            </label>
+        </div>
+
+        <div id="feedback2" class="feedback"></div>
+
+        <h2>Question 3</h2>
+        <p>In supervised learning, what do we call the answer a model is trained to predict?</p>
+        <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> A label</label>
+            <label><input type="radio" name="q3" value="b"> A browser</label>
+            <label><input type="radio" name="q3" value="c"> A prompt</label>
+        </div>
+        <div id="feedback3" class="feedback"></div>
+
+        <h2>Question 4</h2>
+        <p>What does unsupervised learning try to find?</p>
+        <div class="quiz-options">
+            <label><input type="radio" name="q4" value="a"> The answer key written by a person</label>
+            <label><input type="radio" name="q4" value="b"> Patterns or groups in data without labels</label>
+            <label><input type="radio" name="q4" value="c"> Only spelling mistakes</label>
+        </div>
+        <div id="feedback4" class="feedback"></div>
+
+        <h2>Question 5</h2>
+        <p>What is a feature in a machine learning example?</p>
+        <div class="quiz-options">
+            <label><input type="radio" name="q5" value="a"> Information the model uses to make a prediction</label>
+            <label><input type="radio" name="q5" value="b"> The computer’s screen size</label>
+            <label><input type="radio" name="q5" value="c"> The final score of a quiz</label>
+        </div>
+        <div id="feedback5" class="feedback"></div>
+
+        <h2>Question 6</h2>
+        <p>Why should a model be checked using examples it did not train on?</p>
+        <div class="quiz-options">
+            <label><input type="radio" name="q6" value="a"> To make the training data larger</label>
+            <label><input type="radio" name="q6" value="b"> To see whether it learned patterns that work on new examples</label>
+            <label><input type="radio" name="q6" value="c"> To guarantee every prediction is correct</label>
+        </div>
+        <div id="feedback6" class="feedback"></div>
+
+        <h2>Question 7</h2>
+        <p>What is Generative AI designed to do?</p>
+        <div class="quiz-options">
+            <label><input type="radio" name="q7" value="a"> Create new content, such as text or images</label>
+            <label><input type="radio" name="q7" value="b"> Only store files without changing them</label>
+            <label><input type="radio" name="q7" value="c"> Replace every human decision</label>
+        </div>
+        <div id="feedback7" class="feedback"></div>
+
+        <h2>Question 8</h2>
+        <p>What is a sensible way to use an AI-generated answer about an important fact?</p>
+        <div class="quiz-options">
+            <label><input type="radio" name="q8" value="a"> Assume it is correct because it sounds confident</label>
+            <label><input type="radio" name="q8" value="b"> Share private information so it can personalize the answer</label>
+            <label><input type="radio" name="q8" value="c"> Check the claim against a trusted source</label>
+        </div>
+        <div id="feedback8" class="feedback"></div>
+
+        <button type="submit" class="btn">Submit Answers</button>
+        <button type="button" id="resetQuiz" class="btn">Try Again</button>
+
+        <div id="quizResult" aria-live="polite"></div>
+
+    </form>
+
+    <p class="quiz-note">
+        Choose one answer for each question. You’ll see explanations after you submit.
+    </p>
+
+    <a href="index.html" class="btn">Back to Home</a>
+</section>
+
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Learning Hub | Built with HTML & CSS</p>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js" defer></script>
+<script>
+    const supabaseClient = window.supabase.createClient("https://kfjjilempzquwrkzlmqo.supabase.co", "sb_publishable_tFdhTRCAigrWJov8Mza_kQ_meRp-m9O");
+
+    const quizForm = document.getElementById("quizForm");
+    const quizResult = document.getElementById("quizResult");
+    const resetButton = document.getElementById("resetQuiz");
+
+    const questions = {
+        q1: { answer: "b", explanation: "Machine Learning is the branch of AI that learns patterns from data." },
+        q2: { answer: "c", explanation: "Generative AI can create new content, including images from text prompts." },
+        q3: { answer: "a", explanation: "A label is the answer a supervised model learns to predict, such as a house’s sale price." },
+        q4: { answer: "b", explanation: "Unsupervised learning looks for patterns or groups in data that has no provided labels." },
+        q5: { answer: "a", explanation: "Features are the input details used to make a prediction, such as house size or location." },
+        q6: { answer: "b", explanation: "Testing on unseen examples helps show whether learning carries over to new data." },
+        q7: { answer: "a", explanation: "Generative AI produces new content, though the result may need review and correction." },
+        q8: { answer: "c", explanation: "AI can make mistakes, so check important facts with a reliable source." }
+    };
+
+    quizForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        let score = 0;
+
+        for (let question in questions) {
+            const selected = quizForm.querySelector(
+                'input[name="' + question + '"]:checked'
+            );
+
+            const feedback = document.getElementById(
+                "feedback" + question.substring(1)
+            );
+
+            if (selected && selected.value === questions[question].answer) {
+                score++;
+                feedback.textContent = "Correct! " + questions[question].explanation;
+                feedback.style.color = "#86efac";
+            } else {
+                const correctOption = quizForm.querySelector(
+                    'input[name="' + question +
+                    '"][value="' + questions[question].answer + '"]'
+                );
+                feedback.textContent =
+                    "Not quite. Correct answer: " + correctOption.parentElement.textContent.trim() +
+                    ". " + questions[question].explanation;
+                feedback.style.color = "#fca5a5";
+            }
+        }
+
+        quizResult.textContent = "Your score: " + score + " / " + Object.keys(questions).length +
+            (score === Object.keys(questions).length ? " — excellent work!" : " — review the explanations and try again.");
+
+        const { data: { session } } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+            quizResult.textContent += " Sign in on the home page to save your progress.";
+            return;
+        }
+
+        const totalQuestions = Object.keys(questions).length;
+        const { error } = await supabaseClient
+            .from("learning_progress")
+            .upsert({
+                user_id: session.user.id,
+                activity_key: "ai-quiz",
+                completed: true,
+                score: score,
+                total_questions: totalQuestions,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id,activity_key"
+            });
+
+        if (error) {
+            quizResult.textContent += " Your score could not be saved: " + error.message;
+        } else {
+            quizResult.textContent += " Progress saved to your account!";
+        }
+    });
+
+    resetButton.addEventListener("click", function() {
+        quizForm.reset();
+
+        for (let number = 1; number <= Object.keys(questions).length; number++) {
+            document.getElementById("feedback" + number).textContent = "";
+        }
+        quizResult.textContent = "";
+    });
+</script>
+</body>
+</html>
+
