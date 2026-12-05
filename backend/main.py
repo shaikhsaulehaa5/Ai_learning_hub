@@ -16,7 +16,11 @@ class TutorQuestion(BaseModel):
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:3000", "http://127.0.0.1:5500"],
+    allow_origins=[
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5500",
+        "https://shaikhsaulehaa5.github.io",
+    ],
     allow_methods=["GET","POST"],
     allow_headers=["*"],
 )
