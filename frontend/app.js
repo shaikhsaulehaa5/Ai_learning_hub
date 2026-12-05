@@ -215,7 +215,7 @@ tutorForm?.addEventListener("submit", async (event) => {
     status.textContent = "Thinking through your question…";
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/api/ask", {
+        const response = await fetch("https://ai-learning-hub-orku.onrender.com/api/ask", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question })
@@ -239,7 +239,7 @@ async function loadLessons() {
     if (!lessonList) return;
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/api/lessons");
+        const response = await fetch("https://ai-learning-hub-orku.onrender.com/api/lessons");
 
         if (!response.ok) {
             throw new Error("Could not load lessons");
